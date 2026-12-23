@@ -271,7 +271,11 @@ fn run_mcp(lib: &Library, default_budget: usize) -> Result<()> {
         let req: Value = match serde_json::from_str(&line) {
             Ok(v) => v,
             Err(e) => {
-                writeln!(stdout, "{}", json!({"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":e.to_string()}}))?;
+                writeln!(
+                    stdout,
+                    "{}",
+                    json!({"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":e.to_string()}})
+                )?;
                 stdout.flush()?;
                 continue;
             }
@@ -308,7 +312,8 @@ fn run_mcp(lib: &Library, default_budget: usize) -> Result<()> {
                         let q = a["query"].as_str().unwrap_or("");
                         let k = a["k"].as_u64().unwrap_or(5) as usize;
                         let mode = a["mode"].as_str().unwrap_or("bm25");
-                        fieldlib::retrieval::search(lib, q, k, mode).map(|rows| json!({"budget": default_budget, "rows": rows}))
+                        fieldlib::retrieval::search(lib, q, k, mode)
+                            .map(|rows| json!({"budget": default_budget, "rows": rows}))
                     }
                     "fieldlib_path" => {
                         let from = a["from"].as_str().unwrap_or("");
@@ -330,11 +335,17 @@ fn run_mcp(lib: &Library, default_budget: usize) -> Result<()> {
                     _ => Err(anyhow::anyhow!("unknown tool {name}")),
                 };
                 match out {
-                    Ok(v) => json!({"jsonrpc":"2.0","id":id,"result":{"content":[{"type":"text","text":serde_json::to_string_pretty(&v).unwrap_or_default()}]}}),
-                    Err(e) => json!({"jsonrpc":"2.0","id":id,"result":{"isError":true,"content":[{"type":"text","text":e.to_string()}]}}),
+                    Ok(v) => {
+                        json!({"jsonrpc":"2.0","id":id,"result":{"content":[{"type":"text","text":serde_json::to_string_pretty(&v).unwrap_or_default()}]}})
+                    }
+                    Err(e) => {
+                        json!({"jsonrpc":"2.0","id":id,"result":{"isError":true,"content":[{"type":"text","text":e.to_string()}]}})
+                    }
                 }
             }
-            _ => json!({"jsonrpc":"2.0","id":id,"error":{"code":-32601,"message":format!("unknown method {method}")}}),
+            _ => {
+                json!({"jsonrpc":"2.0","id":id,"error":{"code":-32601,"message":format!("unknown method {method}")}})
+            }
         };
         writeln!(stdout, "{resp}")?;
         stdout.flush()?;

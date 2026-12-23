@@ -64,7 +64,7 @@ fn public(ip: IpAddr) -> bool {
                     && !(s[0] == 0x2001 && s[1] < 0x0200)      // 2001::/23 protocol block (Teredo, ORCHID, benchmarking)
                     && !(s[0] == 0x2001 && s[1] == 0x0db8)     // documentation
                     && s[0] != 0x2002                          // 6to4 embeds an IPv4 address
-                    && !(s[0] == 0x3fff && s[1] < 0x1000)      // 3fff::/20 documentation
+                    && !(s[0] == 0x3fff && s[1] < 0x1000) // 3fff::/20 documentation
             }
         },
     }
@@ -369,7 +369,11 @@ mod tests {
     }
     #[test]
     fn ipv6_global_unicast_is_public_and_special_ranges_are_not() {
-        for ip in ["2001:4860:4860::8888", "2a01:4f8::1", "2606:4700:4700::1111"] {
+        for ip in [
+            "2001:4860:4860::8888",
+            "2a01:4f8::1",
+            "2606:4700:4700::1111",
+        ] {
             assert!(public(ip.parse().unwrap()), "{ip}");
         }
         for ip in [

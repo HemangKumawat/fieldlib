@@ -75,7 +75,11 @@ pub fn normalize(mut vector: Vec<f32>) -> Result<Vec<f32>> {
     );
     // f64 accumulation: f32 squares overflow for |x| ≳ 1e18 (norm = inf, vector silently
     // zeroed) and underflow for |x| ≲ 1e-23 (a nonzero vector refused as zero).
-    let norm = vector.iter().map(|&x| f64::from(x).powi(2)).sum::<f64>().sqrt();
+    let norm = vector
+        .iter()
+        .map(|&x| f64::from(x).powi(2))
+        .sum::<f64>()
+        .sqrt();
     ensure!(norm > 0., "zero embedding");
     for x in &mut vector {
         *x = (f64::from(*x) / norm) as f32;
