@@ -1,0 +1,29 @@
+# Secrets: keep real keys out of git. .env.example is the shareable template.
+.env*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+.next/
+out/
+coverage/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Local release verification
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.venv/
+target/
+artifacts/
+.fieldlib/

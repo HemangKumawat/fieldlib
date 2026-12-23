@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use fieldlib, please cite this software."
+title: "fieldlib"
+version: 0.1.0
+type: software
+license: MIT
+authors:
+  - family-names: "Kumawat"
+    given-names: "Hemang"
+repository-code: "https://github.com/HemangKumawat/fieldlib"

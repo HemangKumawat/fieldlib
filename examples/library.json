@@ -1,0 +1,10 @@
+{
+  "field": "general research",
+  "seed_dois": [
+    "10.1002/andp.19053221004"
+  ],
+  "queries": [
+    "special relativity"
+  ],
+  "pages_per_query": 1
+}

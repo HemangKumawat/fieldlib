@@ -1,0 +1,29 @@
+[package]
+name = "fieldlib"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+readme = "README.md"
+authors = ["Hemang Kumawat"]
+license = "MIT"
+repository = "https://github.com/HemangKumawat/fieldlib"
+description = "Local field-scoped research library with citation graph and evidence ledger"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+rusqlite = { version = "0.38", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tiktoken-rs = "0.7"
+roxmltree = "0.21"
+scraper = "0.24"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+strip = true
+lto = "thin"
